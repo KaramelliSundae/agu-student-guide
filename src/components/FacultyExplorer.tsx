@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   Play,
   Clock,
@@ -6,6 +6,8 @@ import {
   BookOpen,
   Sparkles,
   ChevronRight,
+  ChevronDown,
+  FileText,
   Globe,
 } from 'lucide-react';
 import { Lang, User } from '../types';
@@ -48,6 +50,8 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
   const [selectedInterviewId, setSelectedInterviewId] = useState<string>(INTERVIEWS[0].id);
   const [activeChapterTime, setActiveChapterTime] = useState<string | null>(null);
   const [seekState, setSeekState] = useState<{ seconds: number; nonce: number } | null>(null);
+  const [transcriptOpen, setTranscriptOpen] = useState<boolean>(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const activeFaculty =
     FACULTIES.find((f) => f.id === selectedFacultyId) || FACULTIES[0];
@@ -87,10 +91,15 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
     resetSeek();
   };
 
-  const handleJumpToChapter = (time: string) => {
-    const seconds = parseTimeToSeconds(time);
+  const handleJumpToChapter = (time: string, exactSeconds?: number) => {
+    const seconds = exactSeconds !== undefined ? exactSeconds : parseTimeToSeconds(time);
     setActiveChapterTime(time);
-    setSeekState((prev) => ({ seconds, nonce: (prev?.nonce || 0) + 1 }));
+    if (activeInterview?.localVideoUrl && videoRef.current) {
+      videoRef.current.currentTime = seconds;
+      void videoRef.current.play();
+    } else {
+      setSeekState((prev) => ({ seconds, nonce: (prev?.nonce || 0) + 1 }));
+    }
   };
 
   return (
@@ -206,19 +215,47 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
           <div className="lg:col-span-8">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
               {/* Video Player */}
-              <div className="relative isolate z-0 aspect-video w-full overflow-hidden bg-[#0F1E36]">
-                <iframe
-                  key={`${activeInterview.id}-${seekState?.nonce ?? 0}`}
-                  className="block h-full w-full border-0"
-                  src={`https://www.youtube.com/embed/${activeInterview.youtubeId}?rel=0&modestbranding=1${
-                    seekState ? `&start=${seekState.seconds}&autoplay=1` : ''
-                  }`}
-                  title={activeInterview.title[lang]}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              </div>
+              {activeInterview.localVideoUrl ? (
+                <div className="relative isolate z-0 flex w-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0B1528] via-[#0F1E36] to-[#0B1528] py-4 sm:py-5">
+                  <video
+                    ref={videoRef}
+                    key={activeInterview.id}
+                    src={activeInterview.localVideoUrl}
+                    poster={activeInterview.posterUrl}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className={
+                      activeInterview.isVertical
+                        ? 'max-h-[560px] aspect-[9/16] rounded-xl bg-black shadow-2xl ring-1 ring-white/10'
+                        : 'aspect-video w-full bg-black'
+                    }
+                  >
+                    {activeInterview.captionsUrl && (
+                      <track
+                        kind="subtitles"
+                        src={activeInterview.captionsUrl}
+                        srcLang="tr"
+                        label="Türkçe"
+                      />
+                    )}
+                  </video>
+                </div>
+              ) : (
+                <div className="relative isolate z-0 aspect-video w-full overflow-hidden bg-[#0F1E36]">
+                  <iframe
+                    key={`${activeInterview.id}-${seekState?.nonce ?? 0}`}
+                    className="block h-full w-full border-0"
+                    src={`https://www.youtube.com/embed/${activeInterview.youtubeId}?rel=0&modestbranding=1${
+                      seekState ? `&start=${seekState.seconds}&autoplay=1` : ''
+                    }`}
+                    title={activeInterview.title[lang]}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+              )}
 
               {/* Interview Metadata */}
               <div className="p-5 sm:p-6">
@@ -276,6 +313,48 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
                     </span>
                   ))}
                 </div>
+
+                {/* Interactive Transcript Accordion */}
+                {activeInterview.transcript && activeInterview.transcript.length > 0 && (
+                  <div className="mt-5 overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/60">
+                    <button
+                      type="button"
+                      onClick={() => setTranscriptOpen((prev) => !prev)}
+                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-slate-100/70"
+                    >
+                      <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B365D]">
+                        <FileText className="h-3.5 w-3.5 text-[#9E121A]" />
+                        {lang === 'tr'
+                          ? `Röportaj Transkripti (${activeInterview.transcript.length} satır)`
+                          : `Interview Transcript (${activeInterview.transcript.length} lines)`}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-slate-500 transition-transform ${
+                          transcriptOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {transcriptOpen && (
+                      <div className="max-h-72 space-y-1 overflow-y-auto border-t border-slate-200/80 bg-white p-3">
+                        {activeInterview.transcript.map((line, idx) => (
+                          <button
+                            key={`${line.time}-${idx}`}
+                            type="button"
+                            onClick={() => handleJumpToChapter(line.time, line.seconds)}
+                            className="group flex w-full items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-slate-50"
+                          >
+                            <span className="mt-0.5 shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#1B365D] group-hover:bg-[#9E121A] group-hover:text-white">
+                              {line.time}
+                            </span>
+                            <span className="leading-relaxed text-slate-700 group-hover:text-[#0F1E36]">
+                              {line.text}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 

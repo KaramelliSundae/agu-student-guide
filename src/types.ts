@@ -10,6 +10,12 @@ export interface InterviewChapter {
   label: LocalizedText;
 }
 
+export interface TranscriptLine {
+  time: string;
+  seconds: number;
+  text: string;
+}
+
 export interface Interview {
   id: string;
   departmentId: string;
@@ -21,6 +27,11 @@ export interface Interview {
   summary: LocalizedText;
   duration: string;
   youtubeId: string;
+  localVideoUrl?: string;
+  posterUrl?: string;
+  captionsUrl?: string;
+  isVertical?: boolean;
+  transcript?: TranscriptLine[];
   topics: LocalizedText[];
   chapters: InterviewChapter[];
   recordedDate: string;

@@ -1,4 +1,5 @@
 import { Department, Faculty, Interview } from '../types';
+import { MELISA_TECIK_TRANSCRIPT } from './melisaTranscript';
 
 export const HERO_YOUTUBE_ID = 'cMAaW6YR9uY';
 
@@ -916,6 +917,86 @@ export const INTERVIEWS: Interview[] = [
   },
 
   // ==================== MOLECULAR BIOLOGY & GENETICS ====================
+  {
+    id: 'int-mbg-melisa-tecik',
+    departmentId: 'molecular-biology',
+    facultyId: 'life-sciences',
+    professorName: 'Melisa Tecik',
+    professorTitle: {
+      tr: 'Bütünleşik Doktora Öğrencisi · AGÜ MBG (2022 Mezunu)',
+      en: 'Integrated PhD Student · AGÜ MBG (Class of 2022)',
+    },
+    researchFocus: {
+      tr: 'İlaç Dirençli Kanser Hücreleri, Epigenetik & Genetik',
+      en: 'Drug-Resistant Cancer Cells, Epigenetics & Genetics',
+    },
+    title: {
+      tr: 'AGÜ MBG Öğrenci & Doktora Röportajı — Melisa Tecik',
+      en: 'AGÜ MBG Student & PhD Interview — Melisa Tecik',
+    },
+    summary: {
+      tr: 'AGÜ Moleküler Biyoloji ve Genetik 2022 mezunu ve bütünleşik doktora öğrencisi Melisa Tecik ile laboratuvar yoğunluğu, genç akademik kadro, TÜBİTAK 2209/TÜSEB projeleri, yapay zeka & biyoinformatik dersleri, Erasmus ve kariyer deneyimi.',
+      en: 'Interview with AGÜ MBG alumna and integrated PhD student Melisa Tecik covering hands-on lab culture, young faculty, TÜBİTAK 2209/TÜSEB undergraduate research, AI & bioinformatics, Erasmus, and career advice.',
+    },
+    duration: '06:24',
+    youtubeId: '',
+    localVideoUrl: './videos/melisa-tecik-mbg.mp4',
+    posterUrl: './videos/melisa-tecik-mbg-poster.jpg',
+    captionsUrl: './videos/melisa-tecik-mbg.vtt',
+    isVertical: true,
+    transcript: MELISA_TECIK_TRANSCRIPT,
+    topics: [
+      { tr: 'Doktora & Kanser Araştırması', en: 'PhD & Cancer Research' },
+      { tr: 'TÜBİTAK 2209 & TÜSEB', en: 'TÜBİTAK 2209 & TÜSEB' },
+      { tr: 'Biyoinformatik & Yapay Zeka', en: 'Bioinformatics & AI' },
+      { tr: 'Erasmus & Lab Deneyimi', en: 'Erasmus & Lab Experience' },
+    ],
+    chapters: [
+      {
+        time: '00:00',
+        label: {
+          tr: "Giriş ve Melisa Tecik'in akademik yolculuğu",
+          en: "Introduction & Melisa Tecik's academic journey",
+        },
+      },
+      {
+        time: '01:08',
+        label: {
+          tr: "AGÜ Yaşam ve Doğa Bilimleri Fakültesi'ni ayıran özellikler",
+          en: 'What sets AGÜ Faculty of Life & Natural Sciences apart',
+        },
+      },
+      {
+        time: '02:53',
+        label: {
+          tr: 'Lisans öğrencilerinin araştırma projeleri (TÜBİTAK 2209 & TÜSEB)',
+          en: 'Undergraduate research projects (TÜBİTAK 2209 & TÜSEB)',
+        },
+      },
+      {
+        time: '03:48',
+        label: {
+          tr: 'Yapay zeka ve biyoinformatik alanında AGÜ MBG eğitimi',
+          en: 'AI and bioinformatics preparation in AGÜ MBG',
+        },
+      },
+      {
+        time: '04:47',
+        label: {
+          tr: 'Not ortalaması, laboratuvar deneyimi ve kariyer yolları',
+          en: 'GPA, lab experience, and career paths',
+        },
+      },
+      {
+        time: '06:09',
+        label: {
+          tr: 'Kapanış ve aday öğrencilere mesaj',
+          en: 'Closing & message to prospective students',
+        },
+      },
+    ],
+    recordedDate: '2026',
+  },
   {
     id: 'int-mbg-1',
     departmentId: 'molecular-biology',

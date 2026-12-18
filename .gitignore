@@ -3,3 +3,5 @@ dist
 /data/
 tsconfig.tsbuildinfo
 .DS_Store
+scripts/video-editor/.venv
+/videos/
