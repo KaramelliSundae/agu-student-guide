@@ -184,7 +184,7 @@ export function Navbar({
                         : 'text-slate-400'
                   }`}
                 />
-                <span>{item.label}</span>
+                <span className={active ? 'inline' : 'hidden sm:inline'}>{item.label}</span>
               </button>
             );
           })}

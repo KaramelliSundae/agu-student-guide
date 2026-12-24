@@ -216,19 +216,32 @@ export function PersonalityQuiz({ lang, onSelectDepartment }: PersonalityQuizPro
       autoAdvanceTimer.current = window.setTimeout(() => {
         if (currentIdx < totalQuestions - 1) {
           setCurrentIdx((i) => Math.min(totalQuestions - 1, i + 1));
-        } else if (Object.keys(nextAnswers).length === totalQuestions) {
-          setShowResults(true);
+        } else {
+          const firstMissing = RIASEC_QUESTIONS.findIndex(
+            (q) => nextAnswers[q.id] === undefined
+          );
+          if (firstMissing === -1) {
+            setShowResults(true);
+          } else {
+            setCurrentIdx(firstMissing);
+          }
         }
       }, 240);
     },
     [answers, currentIdx, totalQuestions]
   );
 
-  // Desktop keyboard shortcuts: 1-5 to answer, Left/Right arrows to slide cards
+  // Desktop keyboard shortcuts: ONLY active when no modal is open and quiz is in viewport
   useEffect(() => {
     if (showResults) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      const el = sectionRef.current;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < 80 || rect.top > window.innerHeight * 0.85) return;
+      }
       if (e.key >= '1' && e.key <= '5') {
         handleAnswer(currentQuestion.id, Number(e.key));
       } else if (e.key === 'ArrowRight') {

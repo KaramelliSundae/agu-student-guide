@@ -43,7 +43,9 @@ export function FacultyExplorer({
   externalSelection,
 }: FacultyExplorerProps) {
   const t = getT(lang);
-  const [selectedFacultyId, setSelectedFacultyId] = useState<string>(FACULTIES[0].id);
+  const [selectedFacultyId, setSelectedFacultyId] = useState<string>(
+    externalSelection?.facultyId || FACULTIES[0].id
+  );
 
   const facultyDepartments = useMemo(
     () => DEPARTMENTS.filter((d) => d.facultyId === selectedFacultyId),
@@ -51,7 +53,7 @@ export function FacultyExplorer({
   );
 
   const [selectedDepartmentId, setSelectedDepartmentId] = useState<string>(
-    DEPARTMENTS[0].id
+    externalSelection?.departmentId || DEPARTMENTS[0].id
   );
 
   const deptInterviews = useMemo(
@@ -59,7 +61,11 @@ export function FacultyExplorer({
     [selectedDepartmentId]
   );
 
-  const [selectedInterviewId, setSelectedInterviewId] = useState<string>(INTERVIEWS[0].id);
+  const [selectedInterviewId, setSelectedInterviewId] = useState<string>(
+    externalSelection?.interviewId ||
+      INTERVIEWS.find((i) => i.departmentId === (externalSelection?.departmentId || DEPARTMENTS[0].id))?.id ||
+      INTERVIEWS[0].id
+  );
   const [activeChapterTime, setActiveChapterTime] = useState<string | null>(null);
   const [seekState, setSeekState] = useState<{ seconds: number; nonce: number } | null>(null);
   const [transcriptOpen, setTranscriptOpen] = useState<boolean>(false);
@@ -80,6 +86,7 @@ export function FacultyExplorer({
     }
     setActiveChapterTime(null);
     setSeekState(null);
+    setTranscriptOpen(false);
   }, [externalSelection]);
 
   const activeFaculty =
@@ -89,12 +96,14 @@ export function FacultyExplorer({
   const activeInterview =
     deptInterviews.find((i) => i.id === selectedInterviewId) || deptInterviews[0];
   const activeChapters = activeInterview
-    ? VIDEO_CHAPTERS[activeInterview.youtubeId] || activeInterview.chapters
+    ? (activeInterview.youtubeId ? VIDEO_CHAPTERS[activeInterview.youtubeId] : undefined) ||
+      activeInterview.chapters
     : [];
 
   const resetSeek = () => {
     setActiveChapterTime(null);
     setSeekState(null);
+    setTranscriptOpen(false);
   };
 
   const handleSelectFaculty = (facultyId: string) => {
