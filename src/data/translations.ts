@@ -2,13 +2,13 @@ import { Lang } from '../types';
 
 export const translations = {
   tr: {
-    brandSub: 'Öğrenci Tanıtım Platformu',
+    brandSub: 'Tanıtım',
     nav: {
-      home: 'Ana Sayfa',
-      quiz: 'Bölüm Testi',
-      reels: 'Kısa Kesitler',
-      faculties: 'Fakülteler & Röportajlar',
-      forum: 'Soru-Cevap',
+      home: 'Anasayfa',
+      quiz: 'Test',
+      reels: 'Reels',
+      faculties: 'Bölümler',
+      forum: 'Forum',
     },
     auth: {
       signIn: 'Giriş Yap',
@@ -116,13 +116,13 @@ export const translations = {
     },
   },
   en: {
-    brandSub: 'Student-Built Guide',
+    brandSub: 'Guide',
     nav: {
       home: 'Home',
-      quiz: 'Dept Quiz',
+      quiz: 'Quiz',
       reels: 'Reels',
-      faculties: 'Faculties & Interviews',
-      forum: 'Q&A Hub',
+      faculties: 'Faculties',
+      forum: 'Q&A',
     },
     auth: {
       signIn: 'Sign In',

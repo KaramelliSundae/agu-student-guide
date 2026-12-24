@@ -92,14 +92,14 @@ export function Navbar({
           : 'border-b border-transparent bg-white/75 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <button
           onClick={() => onViewChange('home')}
-          className="group flex items-center gap-3 text-left focus:outline-none"
+          className="group flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
         >
           <div
-            className={`flex h-9 w-9 items-center justify-center rounded-xl p-1.5 transition-all duration-300 group-hover:scale-[1.03] ${
+            className={`flex h-8 w-8 items-center justify-center rounded-lg p-1.5 transition-all duration-300 group-hover:scale-[1.03] ${
               scrolled ? 'bg-white/15 ring-1 ring-white/25' : 'bg-[#9E121A] shadow-xs'
             }`}
           >
@@ -109,7 +109,7 @@ export function Navbar({
               className="h-full w-full object-contain"
             />
           </div>
-          <div className="hidden sm:block">
+          <div className="hidden whitespace-nowrap lg:block">
             <div className="flex items-center gap-1.5">
               <span
                 className={`font-display text-sm font-extrabold tracking-tight transition-colors duration-300 ${
@@ -120,7 +120,7 @@ export function Navbar({
               </span>
               <span className={scrolled ? 'text-white/40' : 'text-slate-300'}>/</span>
               <span
-                className={`text-sm font-medium transition-colors duration-300 ${
+                className={`text-xs font-medium transition-colors duration-300 ${
                   scrolled ? 'text-white/85' : 'text-slate-600'
                 }`}
               >
@@ -133,7 +133,7 @@ export function Navbar({
         {/* Center Liquid Glass Navigation Switcher */}
         <nav
           ref={navRef}
-          className={`relative flex items-center gap-0.5 rounded-full border p-1 transition-all duration-300 ${
+          className={`relative flex shrink-0 items-center gap-0.5 rounded-full border p-0.5 transition-all duration-300 ${
             scrolled
               ? 'liquid-glass-track-on-red border-white/20'
               : 'liquid-glass-track border-slate-200/90'
@@ -143,7 +143,7 @@ export function Navbar({
           {pillStyle.ready && (
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute bottom-1 top-1 left-0 rounded-full ${
+              className={`pointer-events-none absolute bottom-0.5 top-0.5 left-0 rounded-full ${
                 scrolled ? 'liquid-glass-pill-on-red' : 'liquid-glass-pill'
               }`}
               style={{
@@ -163,7 +163,7 @@ export function Navbar({
                   buttonRefs.current[item.id] = el;
                 }}
                 onClick={() => onViewChange(item.id)}
-                className={`relative z-10 flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
+                className={`relative z-10 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-200 sm:px-3.5 sm:text-[13px] ${
                   scrolled
                     ? active
                       ? 'text-[#9E121A]'
@@ -174,7 +174,7 @@ export function Navbar({
                 }`}
               >
                 <Icon
-                  className={`h-3.5 w-3.5 transition-colors duration-200 ${
+                  className={`h-3.5 w-3.5 shrink-0 transition-colors duration-200 ${
                     scrolled
                       ? active
                         ? 'text-[#9E121A]'
@@ -191,7 +191,7 @@ export function Navbar({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           {/* TR / EN Liquid Glass Switcher */}
           <div
             className={`relative grid grid-cols-2 items-center rounded-full border p-0.5 text-xs font-semibold transition-all duration-300 ${
@@ -243,22 +243,22 @@ export function Navbar({
 
           {/* Auth Controls */}
           {user ? (
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5">
               <div
-                className={`flex items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 transition-all duration-300 ${
+                className={`flex items-center gap-2 whitespace-nowrap rounded-full border py-0.5 pl-1 pr-2.5 transition-all duration-300 ${
                   scrolled
                     ? 'border-white/20 bg-white/12 text-white'
                     : 'border-slate-200 bg-white text-[#0F1E36]'
                 }`}
               >
                 <div
-                  className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                     scrolled ? 'bg-white text-[#9E121A]' : 'bg-[#1B365D] text-white'
                   }`}
                 >
                   {getInitials(user.name)}
                 </div>
-                <div className="hidden flex-col leading-tight md:flex">
+                <div className="hidden items-center leading-none xl:flex">
                   <span
                     className={`text-xs font-semibold ${
                       scrolled ? 'text-white' : 'text-[#0F1E36]'
@@ -266,25 +266,18 @@ export function Navbar({
                   >
                     {user.name}
                   </span>
-                  <span
-                    className={`text-[10px] ${
-                      scrolled ? 'text-white/75' : 'text-slate-500'
-                    }`}
-                  >
-                    {t.auth.roles[user.role]}
-                  </span>
                 </div>
               </div>
               <button
                 onClick={onLogout}
                 title={t.auth.signOut}
-                className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
                   scrolled
                     ? 'border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#9E121A]'
                     : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-[#9E121A]'
                 }`}
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-3.5 w-3.5" />
               </button>
             </div>
           ) : (
