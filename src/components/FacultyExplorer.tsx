@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Play,
   Clock,
@@ -9,6 +9,7 @@ import {
   ChevronDown,
   FileText,
   Globe,
+  Mic,
 } from 'lucide-react';
 import { Lang, User } from '../types';
 import { DEPARTMENTS, FACULTIES, INTERVIEWS } from '../data/aguData';
@@ -20,6 +21,12 @@ interface FacultyExplorerProps {
   lang: Lang;
   user: User | null;
   onRequireAuth: (mode: 'login' | 'register') => void;
+  externalSelection?: {
+    facultyId: string;
+    departmentId: string;
+    interviewId?: string;
+    nonce: number;
+  } | null;
 }
 
 function parseTimeToSeconds(timeStr: string): number {
@@ -29,7 +36,12 @@ function parseTimeToSeconds(timeStr: string): number {
   return parts[0] || 0;
 }
 
-export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerProps) {
+export function FacultyExplorer({
+  lang,
+  user,
+  onRequireAuth,
+  externalSelection,
+}: FacultyExplorerProps) {
   const t = getT(lang);
   const [selectedFacultyId, setSelectedFacultyId] = useState<string>(FACULTIES[0].id);
 
@@ -52,6 +64,23 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
   const [seekState, setSeekState] = useState<{ seconds: number; nonce: number } | null>(null);
   const [transcriptOpen, setTranscriptOpen] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    if (!externalSelection) return;
+    setSelectedFacultyId(externalSelection.facultyId);
+    setSelectedDepartmentId(externalSelection.departmentId);
+    if (externalSelection.interviewId) {
+      setSelectedInterviewId(externalSelection.interviewId);
+    } else {
+      const firstInterview = INTERVIEWS.find(
+        (i) => i.departmentId === externalSelection.departmentId
+      );
+      if (firstInterview) setSelectedInterviewId(firstInterview.id);
+    }
+    setActiveChapterTime(null);
+    setSeekState(null);
+  }, [externalSelection]);
 
   const activeFaculty =
     FACULTIES.find((f) => f.id === selectedFacultyId) || FACULTIES[0];
@@ -97,6 +126,9 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
     if (activeInterview?.localVideoUrl && videoRef.current) {
       videoRef.current.currentTime = seconds;
       void videoRef.current.play();
+    } else if (activeInterview?.localAudioUrl && audioRef.current) {
+      audioRef.current.currentTime = seconds;
+      void audioRef.current.play();
     } else {
       setSeekState((prev) => ({ seconds, nonce: (prev?.nonce || 0) + 1 }));
     }
@@ -214,7 +246,7 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
           {/* Main Column: Video + Details + Q&A */}
           <div className="lg:col-span-8">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-              {/* Video Player */}
+              {/* Video / Audio Player */}
               {activeInterview.localVideoUrl ? (
                 <div className="relative isolate z-0 flex w-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0B1528] via-[#0F1E36] to-[#0B1528] py-4 sm:py-5">
                   <video
@@ -228,7 +260,7 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
                     className={
                       activeInterview.isVertical
                         ? 'max-h-[560px] aspect-[9/16] rounded-xl bg-black shadow-2xl ring-1 ring-white/10'
-                        : 'aspect-video w-full bg-black'
+                        : 'aspect-video w-full max-w-full bg-black'
                     }
                   >
                     {activeInterview.captionsUrl && (
@@ -240,6 +272,47 @@ export function FacultyExplorer({ lang, user, onRequireAuth }: FacultyExplorerPr
                       />
                     )}
                   </video>
+                </div>
+              ) : activeInterview.localAudioUrl ? (
+                <div className="relative isolate z-0 overflow-hidden bg-gradient-to-br from-[#0B1528] via-[#1B365D] to-[#0F1E36] px-6 py-8 text-white sm:px-8 sm:py-10">
+                  <img
+                    src="./assets/agu-emblem-white.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-8 -right-6 h-44 w-44 opacity-[0.06]"
+                  />
+                  <div className="relative flex flex-col gap-5">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#9E121A] shadow-lg shadow-[#9E121A]/30 ring-1 ring-white/15">
+                        <Mic className="h-7 w-7 text-white" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-red-200 ring-1 ring-white/15">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#9E121A]" />
+                          {lang === 'tr' ? 'Sesli Röportaj · Podcast Kaydı' : 'Audio Interview · Podcast'}
+                        </span>
+                        <h4 className="mt-1.5 font-display text-lg font-bold text-white sm:text-xl">
+                          {activeInterview.professorName}
+                        </h4>
+                        <p className="text-xs text-slate-300">
+                          {activeInterview.professorTitle[lang]}
+                        </p>
+                      </div>
+                    </div>
+                    <audio
+                      ref={audioRef}
+                      key={activeInterview.id}
+                      src={activeInterview.localAudioUrl}
+                      controls
+                      preload="metadata"
+                      className="w-full rounded-xl"
+                    />
+                    <p className="text-[11px] text-slate-300/80">
+                      {lang === 'tr'
+                        ? 'Sağdaki soru başlıklarına veya aşağıdaki transkript satırlarına tıklayarak doğrudan o saniyeye geçebilirsiniz.'
+                        : 'Click any chapter question on the right or transcript line below to jump straight to that moment.'}
+                    </p>
+                  </div>
                 </div>
               ) : (
                 <div className="relative isolate z-0 aspect-video w-full overflow-hidden bg-[#0F1E36]">

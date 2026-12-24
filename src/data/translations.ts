@@ -5,6 +5,8 @@ export const translations = {
     brandSub: 'Öğrenci Tanıtım Platformu',
     nav: {
       home: 'Ana Sayfa',
+      quiz: 'Bölüm Testi',
+      reels: 'Kısa Kesitler',
       faculties: 'Fakülteler & Röportajlar',
       forum: 'Soru-Cevap',
     },
@@ -49,6 +51,7 @@ export const translations = {
       titleEnd: 'dinle.',
       subtitle:
         'Fakülteni seç, bölüm hocalarıyla yaptığımız samimi röportajları izle ve aklındaki soruları doğrudan videonun altına yazarak AGÜ topluluğundan yanıt al.',
+      ctaQuiz: 'Bölüm Uyum Testini Çöz',
       ctaExplore: 'Fakülteleri Keşfet',
       ctaForum: 'Soru-Cevap Alanına Git',
       videoLabel: 'Tanıtım Filmi · Abdullah Gül Üniversitesi',
@@ -116,6 +119,8 @@ export const translations = {
     brandSub: 'Student-Built Guide',
     nav: {
       home: 'Home',
+      quiz: 'Dept Quiz',
+      reels: 'Reels',
       faculties: 'Faculties & Interviews',
       forum: 'Q&A Hub',
     },
@@ -160,6 +165,7 @@ export const translations = {
       titleEnd: 'directly.',
       subtitle:
         'Choose your faculty, watch candid interviews with department professors, and ask your questions right below the video to get real answers from the AGÜ community.',
+      ctaQuiz: 'Take Dept Match Quiz',
       ctaExplore: 'Explore Faculties',
       ctaForum: 'Browse Q&A Hub',
       videoLabel: 'Featured Film · Abdullah Gül University',

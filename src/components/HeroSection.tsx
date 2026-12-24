@@ -1,15 +1,16 @@
-import { ArrowRight, MessageSquare, Play } from 'lucide-react';
+import { ArrowRight, Compass, MessageSquare, Play } from 'lucide-react';
 import { Lang } from '../types';
 import { getT } from '../data/translations';
 import { HERO_YOUTUBE_ID } from '../data/aguData';
 
 interface HeroSectionProps {
   lang: Lang;
+  onQuizClick: () => void;
   onExploreClick: () => void;
   onForumClick: () => void;
 }
 
-export function HeroSection({ lang, onExploreClick, onForumClick }: HeroSectionProps) {
+export function HeroSection({ lang, onQuizClick, onExploreClick, onForumClick }: HeroSectionProps) {
   const t = getT(lang);
 
   return (
@@ -45,8 +46,15 @@ export function HeroSection({ lang, onExploreClick, onForumClick }: HeroSectionP
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
+                onClick={onQuizClick}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#88619A] to-[#33A474] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:brightness-105"
+              >
+                <Compass className="h-4 w-4" />
+                <span>{t.hero.ctaQuiz}</span>
+              </button>
+              <button
                 onClick={onExploreClick}
-                className="inline-flex items-center gap-2 rounded-full bg-[#1B365D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#132847]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1B365D] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#132847]"
               >
                 <span>{t.hero.ctaExplore}</span>
                 <ArrowRight className="h-4 w-4" />

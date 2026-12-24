@@ -5,7 +5,10 @@ import { getT } from './data/translations';
 import { api, getStoredToken, setStoredToken } from './lib/api';
 import { ActiveView, Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { PersonalityQuiz } from './components/PersonalityQuiz';
+import { ReelsFeed } from './components/ReelsFeed';
 import { FacultyExplorer } from './components/FacultyExplorer';
+import { AGU_REELS } from './data/reelsData';
 import { DiscussionSection } from './components/DiscussionSection';
 import { AuthModal } from './components/AuthModal';
 import { PageLoader } from './components/PageLoader';
@@ -21,6 +24,12 @@ export function App() {
     open: false,
     mode: 'login',
   });
+  const [deptSelection, setDeptSelection] = useState<{
+    facultyId: string;
+    departmentId: string;
+    interviewId?: string;
+    nonce: number;
+  } | null>(null);
 
   const t = getT(lang);
 
@@ -47,6 +56,40 @@ export function App() {
 
   const openAuth = (mode: 'login' | 'register') => {
     setAuthModal({ open: true, mode });
+  };
+
+  const scrollToQuiz = () => {
+    if (activeView !== 'home' && activeView !== 'quiz') {
+      setActiveView('quiz');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById('personality-quiz-section');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSelectDeptFromQuiz = (
+    facultyId: string,
+    departmentId: string,
+    interviewId?: string
+  ) => {
+    setDeptSelection((prev) => ({
+      facultyId,
+      departmentId,
+      interviewId,
+      nonce: (prev?.nonce || 0) + 1,
+    }));
+    if (activeView !== 'home' && activeView !== 'faculties') {
+      setActiveView('faculties');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setTimeout(() => {
+      const el = document.getElementById('faculties-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   };
 
   const scrollToFaculties = () => {
@@ -82,18 +125,47 @@ export function App() {
           <>
             <HeroSection
               lang={lang}
+              onQuizClick={scrollToQuiz}
               onExploreClick={scrollToFaculties}
               onForumClick={() => {
                 setActiveView('forum');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
-            <FacultyExplorer lang={lang} user={user} onRequireAuth={openAuth} />
+            <PersonalityQuiz lang={lang} onSelectDepartment={handleSelectDeptFromQuiz} />
+            <ReelsFeed
+              lang={lang}
+              reels={AGU_REELS}
+              onOpenFullInterview={handleSelectDeptFromQuiz}
+            />
+            <FacultyExplorer
+              lang={lang}
+              user={user}
+              onRequireAuth={openAuth}
+              externalSelection={deptSelection}
+            />
           </>
         )}
 
+        {activeView === 'quiz' && (
+          <PersonalityQuiz lang={lang} onSelectDepartment={handleSelectDeptFromQuiz} />
+        )}
+
+        {activeView === 'reels' && (
+          <ReelsFeed
+            lang={lang}
+            reels={AGU_REELS}
+            onOpenFullInterview={handleSelectDeptFromQuiz}
+          />
+        )}
+
         {activeView === 'faculties' && (
-          <FacultyExplorer lang={lang} user={user} onRequireAuth={openAuth} />
+          <FacultyExplorer
+            lang={lang}
+            user={user}
+            onRequireAuth={openAuth}
+            externalSelection={deptSelection}
+          />
         )}
 
         {activeView === 'forum' && (

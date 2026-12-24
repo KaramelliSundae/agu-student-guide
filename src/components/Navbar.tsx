@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { LogOut, MessageSquare, GraduationCap, Home, User as UserIcon } from 'lucide-react';
+import { LogOut, MessageSquare, GraduationCap, Home, Compass, Film, User as UserIcon } from 'lucide-react';
 import { Lang, User } from '../types';
 import { getT } from '../data/translations';
 
-export type ActiveView = 'home' | 'faculties' | 'forum';
+export type ActiveView = 'home' | 'quiz' | 'reels' | 'faculties' | 'forum';
 
 interface NavbarProps {
   lang: Lang;
@@ -28,6 +28,8 @@ export function Navbar({
 
   const navItems: { id: ActiveView; label: string; icon: typeof Home }[] = [
     { id: 'home', label: t.nav.home, icon: Home },
+    { id: 'quiz', label: t.nav.quiz, icon: Compass },
+    { id: 'reels', label: t.nav.reels, icon: Film },
     { id: 'faculties', label: t.nav.faculties, icon: GraduationCap },
     { id: 'forum', label: t.nav.forum, icon: MessageSquare },
   ];

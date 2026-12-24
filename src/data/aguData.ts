@@ -1,5 +1,6 @@
 import { Department, Faculty, Interview } from '../types';
 import { MELISA_TECIK_TRANSCRIPT } from './melisaTranscript';
+import { LOCAL_INTERVIEWS_META } from './localInterviewsMeta';
 
 export const HERO_YOUTUBE_ID = 'cMAaW6YR9uY';
 
@@ -383,6 +384,75 @@ export const INTERVIEWS: Interview[] = [
 
   // ==================== ELECTRICAL & ELECTRONICS ====================
   {
+    id: 'int-ee-evren-video',
+    departmentId: 'electrical-electronics',
+    facultyId: 'engineering',
+    professorName: 'Prof. Dr. Evren Mutlugün',
+    professorTitle: {
+      tr: 'Araştırmadan Sorumlu Rektör Yardımcısı · Elektrik-Elektronik Müh. Öğretim Üyesi',
+      en: 'Vice Rector for Research · Professor of Electrical & Electronics Engineering',
+    },
+    researchFocus: {
+      tr: 'Geleceğin Meslekleri, Aktif Öğrenme & AGÜ Eğitim Modeli',
+      en: 'Future Careers, Active Learning & AGÜ Educational Model',
+    },
+    title: {
+      tr: 'AGÜ Özel Video — Prof. Dr. Evren Mutlugün: Geleceğin Yetkinlikleri ve AGÜ Farkı',
+      en: 'AGÜ Exclusive Video — Prof. Evren Mutlugün: Future Competencies & The AGÜ Difference',
+    },
+    summary: {
+      tr: 'Prof. Dr. Evren Mutlugün ile üniversite tercihinde karar alma, değişen dünyada adaptasyon (agility), aktif öğrenme, sanayi iş birliği, soft skills ve sınıf dışı mentorluk modeli.',
+      en: 'Exclusive video with Vice Rector Prof. Evren Mutlugün on university decision-making, adaptability in a changing world, active learning, industry collaboration, and competency-based education.',
+    },
+    duration: LOCAL_INTERVIEWS_META.evrenVideo.duration,
+    youtubeId: '',
+    localVideoUrl: './videos/evren-mutlugun-agu.mp4',
+    posterUrl: './videos/evren-mutlugun-agu-poster.jpg',
+    captionsUrl: './videos/evren-mutlugun-agu.vtt',
+    isVertical: true,
+    transcript: LOCAL_INTERVIEWS_META.evrenVideo.transcript,
+    topics: [
+      { tr: 'AGÜ Eğitim Modeli', en: 'AGÜ Education Model' },
+      { tr: 'Geleceğin Meslekleri', en: 'Future Careers' },
+      { tr: 'Aktif Öğrenme & Sanayi', en: 'Active Learning & Industry' },
+    ],
+    chapters: LOCAL_INTERVIEWS_META.evrenVideo.chapters,
+    recordedDate: '2026',
+  },
+  {
+    id: 'int-ee-evren-audio',
+    departmentId: 'electrical-electronics',
+    facultyId: 'engineering',
+    professorName: 'Prof. Dr. Evren Mutlugün',
+    professorTitle: {
+      tr: 'Elektrik-Elektronik Mühendisliği Öğretim Üyesi · Rektör Yardımcısı',
+      en: 'Professor of Electrical & Electronics Engineering · Vice Rector',
+    },
+    researchFocus: {
+      tr: 'Elektrik-Elektronik Mühendisliği, Yapay Zeka & Akademik Girişimcilik',
+      en: 'Electrical & Electronics Engineering, AI & Academic Entrepreneurship',
+    },
+    title: {
+      tr: 'Sesli Röportaj: Elektrik-Elektronik Mühendisliği ve Yapay Zeka Çağı — Prof. Dr. Evren Mutlugün',
+      en: 'Audio Interview: Electrical & Electronics Engineering in the AI Era — Prof. Evren Mutlugün',
+    },
+    summary: {
+      tr: 'Öğrencimiz Eylül tarafından gerçekleştirilen özel röportaj: EEE’nin doğruları ve yanlışları, bu bölümde mutlu olacak öğrenci profili, yapay zekanın mühendisliğe etkisi ve akademi vs. girişimcilik.',
+      en: 'Student-led audio interview covering EEE myths vs. reality, ideal student mindset, how AI reshapes engineering, and comparing academia with entrepreneurship and industry.',
+    },
+    duration: LOCAL_INTERVIEWS_META.evrenAudio.duration,
+    youtubeId: '',
+    localAudioUrl: './audio/evren-mutlugun-eee.m4a',
+    transcript: LOCAL_INTERVIEWS_META.evrenAudio.transcript,
+    topics: [
+      { tr: 'EEE Doğrular & Yanlışlar', en: 'EEE Myths & Truths' },
+      { tr: 'Yapay Zeka & Mühendislik', en: 'AI & Engineering' },
+      { tr: 'Akademi vs. Girişimcilik', en: 'Academia vs. Entrepreneurship' },
+    ],
+    chapters: LOCAL_INTERVIEWS_META.evrenAudio.chapters,
+    recordedDate: '2026',
+  },
+  {
     id: 'int-ee-1',
     departmentId: 'electrical-electronics',
     facultyId: 'engineering',
@@ -650,6 +720,39 @@ export const INTERVIEWS: Interview[] = [
 
   // ==================== MATERIALS SCIENCE & NANOTECH ====================
   {
+    id: 'int-msn-mehmet-sahin',
+    departmentId: 'materials-nano',
+    facultyId: 'engineering',
+    professorName: 'Prof. Dr. Mehmet Şahin',
+    professorTitle: {
+      tr: 'Malzeme Bilimi ve Nanoteknoloji Müh. Kurucu Bölüm Başkanı',
+      en: 'Founding Chair, Materials Science & Nanotechnology Engineering',
+    },
+    researchFocus: {
+      tr: 'Yarı İletken Nano Yapılar, Kuantum Fiziği & Yeni Nesil Aygıtlar',
+      en: 'Semiconductor Nanostructures, Quantum Physics & Next-Gen Devices',
+    },
+    title: {
+      tr: 'Sesli Röportaj: Nanoteknoloji Mühendisliği, 7+1 Modeli ve Kariyer — Prof. Dr. Mehmet Şahin',
+      en: 'Audio Interview: Nanotechnology Engineering, 7+1 Model & Careers — Prof. Mehmet Şahin',
+    },
+    summary: {
+      tr: 'Kurucu Bölüm Başkanı Prof. Dr. Mehmet Şahin ile nanoteknolojinin özü (QLED, kuantum noktalar), temel bilim sevgisi, 7+1 iş yeri/akademik deneyim modeli, ASELSAN Nanoteknoloji ve küresel istihdam.',
+      en: 'Exclusive audio interview with Founding Chair Prof. Mehmet Şahin on nanotechnology fundamentals, quantum dots/QLEDs, the 7+1 industry/academic experience track, ASELSAN Nanotechnology, and global careers.',
+    },
+    duration: LOCAL_INTERVIEWS_META.mehmetSahin.duration,
+    youtubeId: '',
+    localAudioUrl: './audio/mehmet-sahin-nano.m4a',
+    transcript: LOCAL_INTERVIEWS_META.mehmetSahin.transcript,
+    topics: [
+      { tr: 'Nanoteknoloji & Kuantum', en: 'Nanotechnology & Quantum' },
+      { tr: '7+1 Staj & Akademik Yol', en: '7+1 Industry & Academic Track' },
+      { tr: 'Savunma Sanayi & Yurt Dışı', en: 'Defense Industry & Global Jobs' },
+    ],
+    chapters: LOCAL_INTERVIEWS_META.mehmetSahin.chapters,
+    recordedDate: '2026',
+  },
+  {
     id: 'int-msn-1',
     departmentId: 'materials-nano',
     facultyId: 'engineering',
@@ -716,6 +819,39 @@ export const INTERVIEWS: Interview[] = [
   },
 
   // ==================== ARCHITECTURE ====================
+  {
+    id: 'int-arch-sinan-akyuz',
+    departmentId: 'architecture',
+    facultyId: 'architecture',
+    professorName: 'Dr. Öğr. Üyesi Sinan Akyüz',
+    professorTitle: {
+      tr: 'Mimarlık Fakültesi Öğretim Üyesi',
+      en: 'Asst. Professor, Faculty of Architecture',
+    },
+    researchFocus: {
+      tr: 'Şehir & Bölge Planlama, Research by Design & Mekan Sosyolojisi',
+      en: 'Urban Planning, Research by Design & Spatial Studies',
+    },
+    title: {
+      tr: 'Sesli Röportaj: Mimarlıkta Mitler, Research by Design ve Oyun/Dijital Mekan — Dr. Öğr. Üyesi Sinan Akyüz',
+      en: 'Audio Interview: Architecture Myths, Research by Design & Digital Spaces — Dr. Sinan Akyüz',
+    },
+    summary: {
+      tr: 'Dr. Öğr. Üyesi Sinan Akyüz ile çizim/matematik mitleri, AGÜ stüdyo kültürü, tarihi Sümer Kampüsü, müşteri-yönetmelik dengesi, mimarlıktan oyun/sinema tasarımına geçiş ve akademi vs. sektör.',
+      en: 'In-depth audio interview with Dr. Sinan Akyüz covering drawing/math myths, AGÜ studio integration, historic Sümer Campus, real-world design constraints, game/cinema spatial design, and academia vs. practice.',
+    },
+    duration: LOCAL_INTERVIEWS_META.sinanAkyuz.duration,
+    youtubeId: '',
+    localAudioUrl: './audio/sinan-akyuz-mimarlik.m4a',
+    transcript: LOCAL_INTERVIEWS_META.sinanAkyuz.transcript,
+    topics: [
+      { tr: 'Research by Design', en: 'Research by Design' },
+      { tr: 'Çizim & Matematik Mitleri', en: 'Drawing & Math Myths' },
+      { tr: 'Oyun & Dijital Mekan', en: 'Game & Digital Space Design' },
+    ],
+    chapters: LOCAL_INTERVIEWS_META.sinanAkyuz.chapters,
+    recordedDate: '2026',
+  },
   {
     id: 'int-arch-1',
     departmentId: 'architecture',
@@ -851,6 +987,42 @@ export const INTERVIEWS: Interview[] = [
   },
 
   // ==================== ECONOMICS ====================
+  {
+    id: 'int-econ-mehmet-sari',
+    departmentId: 'economics',
+    facultyId: 'managerial',
+    professorName: 'Dr. Öğr. Üyesi Mehmet Sarı',
+    professorTitle: {
+      tr: 'Ekonomi Bölümü Öğretim Üyesi',
+      en: 'Asst. Professor of Economics',
+    },
+    researchFocus: {
+      tr: 'İktisat Teorisi, Karar Alma Süreçleri & Uluslararası Ekonomi',
+      en: 'Economic Theory, Decision-Making & International Economics',
+    },
+    title: {
+      tr: 'AGÜ Ekonomi Özel Röportajı — Dr. Öğr. Üyesi Mehmet Sarı',
+      en: 'AGÜ Economics Exclusive Interview — Asst. Prof. Mehmet Sarı',
+    },
+    summary: {
+      tr: 'ABD’de iktisat doktorasını tamamlayan Dr. Öğr. Üyesi Mehmet Sarı ile iktisadın gerçek tanımı (sadece borsa ve para mı?), tercih beklentileri, genç yurt dışı doktoralı kadro ve %100 İngilizce eğitimin farkı.',
+      en: 'Exclusive video interview with US-trained Asst. Prof. Mehmet Sarı on what Economics truly studies beyond stocks & finance, realistic student expectations, AGÜ’s agile young faculty, and 100% English instruction.',
+    },
+    duration: LOCAL_INTERVIEWS_META.mehmetSari.duration,
+    youtubeId: '',
+    localVideoUrl: './videos/mehmet-sari-econ.mp4',
+    posterUrl: './videos/mehmet-sari-econ-poster.jpg',
+    captionsUrl: './videos/mehmet-sari-econ.vtt',
+    isVertical: false,
+    transcript: LOCAL_INTERVIEWS_META.mehmetSari.transcript,
+    topics: [
+      { tr: 'Karar Alma Bilimi', en: 'Science of Decision-Making' },
+      { tr: 'Beklentiler vs. Gerçekler', en: 'Expectations vs. Reality' },
+      { tr: '%100 İngilizce Ekonomi', en: '100% English Economics' },
+    ],
+    chapters: LOCAL_INTERVIEWS_META.mehmetSari.chapters,
+    recordedDate: '2026',
+  },
   {
     id: 'int-econ-1',
     departmentId: 'economics',
@@ -1132,6 +1304,42 @@ export const INTERVIEWS: Interview[] = [
 
   // ==================== PSYCHOLOGY ====================
   {
+    id: 'int-psy-omer-topuz',
+    departmentId: 'psychology',
+    facultyId: 'humanities',
+    professorName: 'Arş. Gör. Ömer Topuz',
+    professorTitle: {
+      tr: 'Psikoloji Bölümü Araştırma Görevlisi · ODTÜ Doktora Adayı',
+      en: 'Research Assistant in Psychology · METU PhD Candidate',
+    },
+    researchFocus: {
+      tr: 'Sosyal Psikoloji, Gruplar Arası İlişkiler & Cinsiyet Psikolojisi',
+      en: 'Social Psychology, Intergroup Relations & Gender Psychology',
+    },
+    title: {
+      tr: 'AGÜ Psikoloji Özel Röportajı — Arş. Gör. Ömer Topuz',
+      en: 'AGÜ Psychology Exclusive Interview — Res. Asst. Ömer Topuz',
+    },
+    summary: {
+      tr: 'Psikoloji 3. sınıf öğrencimiz Betül ile Arş. Gör. Ömer Topuz’un kapsamlı söyleşisi: Psikoloji–PDR–Sosyoloji farkları, "iyi dinleyici" yanılgısı, yüksek lisanssız kariyer yolları, erken araştırma deneyimi ve lise son sınıf tavsiyesi.',
+      en: 'Comprehensive student-led video interview with Res. Asst. Ömer Topuz covering Psychology vs. PDR & Sociology, common misconceptions, career paths beyond clinical therapy, early research, and advice for seniors.',
+    },
+    duration: LOCAL_INTERVIEWS_META.omerTopuz.duration,
+    youtubeId: '',
+    localVideoUrl: './videos/omer-topuz-psikoloji.mp4',
+    posterUrl: './videos/omer-topuz-psikoloji-poster.jpg',
+    captionsUrl: './videos/omer-topuz-psikoloji.vtt',
+    isVertical: true,
+    transcript: LOCAL_INTERVIEWS_META.omerTopuz.transcript,
+    topics: [
+      { tr: 'Psikoloji vs. PDR & Sosyoloji', en: 'Psychology vs. PDR & Sociology' },
+      { tr: 'Terapi Dışı Kariyerler', en: 'Careers Beyond Therapy' },
+      { tr: 'Sosyal Kimlik & Araştırma', en: 'Social Identity & Research' },
+    ],
+    chapters: LOCAL_INTERVIEWS_META.omerTopuz.chapters,
+    recordedDate: '2026',
+  },
+  {
     id: 'int-psy-1',
     departmentId: 'psychology',
     facultyId: 'humanities',
@@ -1265,6 +1473,42 @@ export const INTERVIEWS: Interview[] = [
   },
 
   // ==================== CAMPUS & GENERAL ====================
+  {
+    id: 'int-leadership-evren',
+    departmentId: 'leadership-alumni',
+    facultyId: 'campus-life',
+    professorName: 'Prof. Dr. Evren Mutlugün',
+    professorTitle: {
+      tr: 'Araştırmadan Sorumlu Rektör Yardımcısı · Elektrik-Elektronik Müh.',
+      en: 'Vice Rector for Research · Electrical & Electronics Engineering',
+    },
+    researchFocus: {
+      tr: 'AGÜ Eğitim Vizyonu, Aktif Öğrenme & Geleceğin Yetkinlikleri',
+      en: 'AGÜ Educational Vision, Active Learning & Future Competencies',
+    },
+    title: {
+      tr: 'Rektör Yardımcısı Prof. Dr. Evren Mutlugün ile AGÜ Eğitim Modeli ve Tercih Rehberi',
+      en: 'Vice Rector Prof. Evren Mutlugün on AGÜ’s Education Model & Choosing a University',
+    },
+    summary: {
+      tr: 'AGÜ Araştırmadan Sorumlu Rektör Yardımcısı Prof. Dr. Evren Mutlugün’ün aday öğrencilere özel videosu: değişen dünyada yetkinlik kazanma, sınıf dışı aktif öğrenme, sanayi iş birliği ve akran öğrenmesi.',
+      en: 'Special message from AGÜ Vice Rector Prof. Evren Mutlugün to prospective students on adaptability, beyond-classroom mentorship, industry ties, soft skills, and peer learning.',
+    },
+    duration: LOCAL_INTERVIEWS_META.evrenVideo.duration,
+    youtubeId: '',
+    localVideoUrl: './videos/evren-mutlugun-agu.mp4',
+    posterUrl: './videos/evren-mutlugun-agu-poster.jpg',
+    captionsUrl: './videos/evren-mutlugun-agu.vtt',
+    isVertical: true,
+    transcript: LOCAL_INTERVIEWS_META.evrenVideo.transcript,
+    topics: [
+      { tr: 'Rektör Yardımcısı Mesajı', en: 'Vice Rector Message' },
+      { tr: 'Yetkinlik Havuzu & Mentorluk', en: 'Competencies & Mentorship' },
+      { tr: 'AGÜ Kampüs Ekosistemi', en: 'AGÜ Campus Ecosystem' },
+    ],
+    chapters: LOCAL_INTERVIEWS_META.evrenVideo.chapters,
+    recordedDate: '2026',
+  },
   {
     id: 'int-rector',
     departmentId: 'leadership-alumni',

@@ -28,6 +28,7 @@ export interface Interview {
   duration: string;
   youtubeId: string;
   localVideoUrl?: string;
+  localAudioUrl?: string;
   posterUrl?: string;
   captionsUrl?: string;
   isVertical?: boolean;
