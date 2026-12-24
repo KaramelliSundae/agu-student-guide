@@ -136,6 +136,11 @@ export function App() {
             <ReelsFeed
               lang={lang}
               reels={AGU_REELS}
+              compactHome
+              onViewAllReels={() => {
+                setActiveView('reels');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               onOpenFullInterview={handleSelectDeptFromQuiz}
             />
             <FacultyExplorer
@@ -173,7 +178,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="mt-16 border-t border-slate-200/80 bg-[#0F1E36] text-slate-300">
+      <footer className="border-t border-slate-200/80 bg-[#0F1E36] text-slate-300">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 text-xs sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <img

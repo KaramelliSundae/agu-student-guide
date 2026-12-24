@@ -253,71 +253,72 @@ export function PersonalityQuiz({ lang, onSelectDepartment }: PersonalityQuizPro
     <section
       ref={sectionRef}
       id="personality-quiz-section"
-      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8"
+      className="border-b border-slate-200/70 bg-[#F8FAFC]"
     >
-      <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm">
-        {/* Compact Top Header */}
-        <div className="border-b border-slate-100 bg-gradient-to-r from-[#F4EFF7] via-white to-[#ECF7F1] px-6 py-5 sm:px-8">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#88619A]/25 bg-white/90 px-3 py-0.5 text-[11px] font-bold text-[#6E4980]">
-                <Compass className="h-3 w-3 text-[#33A474]" />
-                {RIASEC_META.eyebrow[lang]}
-              </span>
-              <h2 className="mt-2 font-display text-xl font-extrabold tracking-tight text-[#0F1E36] sm:text-2xl">
-                {RIASEC_META.title[lang]}
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
-                {RIASEC_META.introText[lang]}
-              </p>
-            </div>
-
-            {/* Compact 6-Archetype Avatar Row (16Personalities visual signature) */}
-            <div className="flex shrink-0 items-center gap-1.5">
-              {RIASEC_ORDER.map((code) => {
-                const dim = RIASEC_DIMENSIONS[code];
-                const isActive =
-                  result
-                    ? result.top1.code === code || result.top2.code === code
-                    : currentQuestion.dimension === code;
-                return (
-                  <div
-                    key={code}
-                    title={`${code} · ${dim.name[lang]}`}
-                    style={{
-                      backgroundColor: dim.bgSoft,
-                      borderColor: isActive ? dim.accent : dim.borderSoft,
-                    }}
-                    className={`h-11 w-11 overflow-hidden rounded-xl border p-0.5 transition-all duration-300 ${
-                      isActive ? 'scale-110 shadow-sm' : 'opacity-70'
-                    }`}
-                  >
-                    <img
-                      src={dim.image}
-                      alt={dim.name[lang]}
-                      className="h-full w-full rounded-lg object-cover"
-                    />
-                  </div>
-                );
-              })}
-            </div>
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        {/* Unified Section Header (matches Hero, Reels & FacultyExplorer) */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#9E121A]">
+              <Compass className="h-3.5 w-3.5" />
+              {RIASEC_META.eyebrow[lang]}
+            </span>
+            <h2 className="mt-1.5 font-display text-2xl font-extrabold text-[#0F1E36] sm:text-3xl">
+              {RIASEC_META.title[lang]}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {RIASEC_META.introText[lang]}
+            </p>
           </div>
 
-          {/* Slim Live Progress Bar + Clickable Question Dots */}
+          {/* Compact 6-Archetype Character Strip */}
+          <div className="flex shrink-0 items-center gap-2">
+            {RIASEC_ORDER.map((code) => {
+              const dim = RIASEC_DIMENSIONS[code];
+              const isActive =
+                result
+                  ? result.top1.code === code || result.top2.code === code
+                  : currentQuestion.dimension === code;
+              return (
+                <div
+                  key={code}
+                  title={`${code} · ${dim.name[lang]}`}
+                  style={{
+                    backgroundColor: dim.bgSoft,
+                    borderColor: isActive ? dim.accent : dim.borderSoft,
+                  }}
+                  className={`h-12 w-12 overflow-hidden rounded-xl border p-0.5 transition-all duration-300 ${
+                    isActive ? 'scale-105 shadow-xs ring-2 ring-black/5' : 'opacity-70'
+                  }`}
+                >
+                  <img
+                    src={dim.image}
+                    alt={dim.name[lang]}
+                    className="h-full w-full rounded-lg object-cover"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Main Unified Card Frame */}
+        <div className="mt-7 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+          {/* Slim Live Progress Bar + Clickable Question Segments */}
           {!showResults && (
-            <div className="mt-4">
-              <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+            <div className="border-b border-slate-100 bg-slate-50/70 px-6 py-4 sm:px-8">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
                 <span className="flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#88619A]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#9E121A]" />
                   {lang === 'tr'
                     ? `Soru ${currentIdx + 1} / ${totalQuestions}`
                     : `Question ${currentIdx + 1} of ${totalQuestions}`}
                 </span>
-                <span className="font-mono text-[#33A474]">
+                <span className="font-mono text-[#1B365D]">
                   {answeredCount}/{totalQuestions} (%{progressPct})
                 </span>
               </div>
-              <div className="mt-2 flex items-center gap-1.5">
+              <div className="mt-2.5 flex items-center gap-1.5">
                 {RIASEC_QUESTIONS.map((q, idx) => {
                   const isAnswered = answers[q.id] !== undefined;
                   const isCurrent = idx === currentIdx;
@@ -332,7 +333,7 @@ export function PersonalityQuiz({ lang, onSelectDepartment }: PersonalityQuizPro
                       title={`${lang === 'tr' ? 'Soru' : 'Q'} ${q.id}`}
                       className={`h-2 flex-1 rounded-full transition-all duration-300 ${
                         isCurrent
-                          ? 'bg-[#88619A] scale-y-125'
+                          ? 'bg-[#9E121A] scale-y-125'
                           : isAnswered
                             ? 'bg-[#33A474]'
                             : 'bg-slate-200 hover:bg-slate-300'
@@ -343,7 +344,6 @@ export function PersonalityQuiz({ lang, onSelectDepartment }: PersonalityQuizPro
               </div>
             </div>
           )}
-        </div>
 
         {/* HORIZONTAL SLIDING CARD DECK */}
         {!showResults ? (
@@ -412,8 +412,8 @@ export function PersonalityQuiz({ lang, onSelectDepartment }: PersonalityQuizPro
 
                           {/* 16Personalities Graduated 5-Circle Scale */}
                           <div className="mt-8">
-                            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-                              <span className="order-2 text-xs font-bold uppercase tracking-wide text-[#88619A] sm:order-1 sm:w-28 sm:text-right">
+                            <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+                              <span className="order-2 text-center text-xs font-bold uppercase tracking-wide text-[#88619A] sm:order-1 sm:text-right">
                                 {RIASEC_META.scaleLabels[1][lang]}
                               </span>
 
@@ -448,7 +448,7 @@ export function PersonalityQuiz({ lang, onSelectDepartment }: PersonalityQuizPro
                                 })}
                               </div>
 
-                              <span className="order-3 text-xs font-bold uppercase tracking-wide text-[#33A474] sm:w-28 sm:text-left">
+                              <span className="order-3 text-center text-xs font-bold uppercase tracking-wide text-[#33A474] sm:text-left">
                                 {RIASEC_META.scaleLabels[5][lang]}
                               </span>
                             </div>
@@ -770,6 +770,7 @@ export function PersonalityQuiz({ lang, onSelectDepartment }: PersonalityQuizPro
             </div>
           )
         )}
+        </div>
       </div>
     </section>
   );

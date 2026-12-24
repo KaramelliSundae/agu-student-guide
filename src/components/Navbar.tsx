@@ -92,11 +92,11 @@ export function Navbar({
           : 'border-b border-transparent bg-white/75 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <button
           onClick={() => onViewChange('home')}
-          className="group flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
+          className="group flex shrink-0 items-center gap-2.5 justify-self-start text-left focus:outline-none"
         >
           <div
             className={`flex h-8 w-8 items-center justify-center rounded-lg p-1.5 transition-all duration-300 group-hover:scale-[1.03] ${
@@ -133,7 +133,7 @@ export function Navbar({
         {/* Center Liquid Glass Navigation Switcher */}
         <nav
           ref={navRef}
-          className={`relative flex shrink-0 items-center gap-0.5 rounded-full border p-0.5 transition-all duration-300 ${
+          className={`relative flex shrink-0 items-center gap-0.5 justify-self-center rounded-full border p-0.5 transition-all duration-300 ${
             scrolled
               ? 'liquid-glass-track-on-red border-white/20'
               : 'liquid-glass-track border-slate-200/90'
@@ -191,7 +191,7 @@ export function Navbar({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 justify-self-end">
           {/* TR / EN Liquid Glass Switcher */}
           <div
             className={`relative grid grid-cols-2 items-center rounded-full border p-0.5 text-xs font-semibold transition-all duration-300 ${

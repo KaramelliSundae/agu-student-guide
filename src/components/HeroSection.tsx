@@ -47,7 +47,7 @@ export function HeroSection({ lang, onQuizClick, onExploreClick, onForumClick }:
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 onClick={onQuizClick}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#88619A] to-[#33A474] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:brightness-105"
+                className="inline-flex items-center gap-2 rounded-full bg-[#9E121A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#7E0E15]"
               >
                 <Compass className="h-4 w-4" />
                 <span>{t.hero.ctaQuiz}</span>

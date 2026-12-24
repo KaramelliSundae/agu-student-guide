@@ -135,7 +135,8 @@ export function FacultyExplorer({
   };
 
   return (
-    <section id="faculties-section" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section id="faculties-section" className="bg-[#F8FAFC]">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="max-w-2xl">
         <span className="text-xs font-semibold uppercase tracking-wider text-[#9E121A]">
@@ -583,6 +584,7 @@ export function FacultyExplorer({
           </aside>
         </div>
       )}
+      </div>
     </section>
   );
 }

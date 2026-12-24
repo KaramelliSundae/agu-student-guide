@@ -190,7 +190,7 @@ export function DiscussionSection({
       : DEPARTMENTS.filter((d) => d.facultyId === filterFaculty);
 
   return (
-    <div className={isHub ? 'mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8' : 'mt-8'}>
+    <div className={isHub ? 'mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8' : 'mt-8'}>
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
