@@ -1510,6 +1510,45 @@ export const INTERVIEWS: Interview[] = [
     recordedDate: '2026',
   },
   {
+    id: 'int-rector-radyoturk',
+    departmentId: 'leadership-alumni',
+    facultyId: 'campus-life',
+    professorName: 'Prof. Dr. Cengiz Yılmaz',
+    professorTitle: {
+      tr: 'Abdullah Gül Üniversitesi Rektörü · Radyo Türk (Uyan Kayseri)',
+      en: 'Rector of Abdullah Gül University · Radyo Türk (Uyan Kayseri)',
+    },
+    researchFocus: {
+      tr: 'Üniversite–Sanayi İş Birliği, Ar-Ge & İnovasyon',
+      en: 'University–Industry Collaboration, R&D & Innovation',
+    },
+    title: {
+      tr: 'Radyo Türk · Uyan Kayseri | Kayseri Sanayisi Bilimin Gücünden Yeterince Faydalanıyor mu? — Prof. Dr. Cengiz Yılmaz',
+      en: 'Radyo Türk · Uyan Kayseri | Does Kayseri Industry Leverage Science Enough? — Prof. Cengiz Yılmaz',
+    },
+    summary: {
+      tr: 'Mesut Bayazıt’ın moderatörlüğünde Radyo Türk “Uyan Kayseri” programına konuk olan AGÜ Rektörü Prof. Dr. Cengiz Yılmaz, Kayseri sanayisinin üretim gücü, üniversite–sanayi iş birliği, Ar-Ge ve AGÜ’nün bilimsel katkısını değerlendiriyor.',
+      en: 'AGÜ Rector Prof. Cengiz Yılmaz joins Mesut Bayazıt on Radyo Türk’s “Uyan Kayseri” to discuss university–industry collaboration, R&D, innovation capacity, and AGÜ’s scientific impact in Kayseri.',
+    },
+    duration: 'Radyo Türk',
+    youtubeId: 'RJk0hb4Kuvg',
+    topics: [
+      { tr: 'Üniversite–Sanayi İş Birliği', en: 'University–Industry Collaboration' },
+      { tr: 'Ar-Ge & İnovasyon', en: 'R&D & Innovation' },
+      { tr: 'Radyo Türk Yayını', en: 'Radyo Türk Broadcast' },
+    ],
+    chapters: [
+      {
+        time: '00:00',
+        label: {
+          tr: 'Radyo Türk · Uyan Kayseri Yayını (Prof. Dr. Cengiz Yılmaz)',
+          en: 'Radyo Türk · Uyan Kayseri Broadcast (Prof. Cengiz Yılmaz)',
+        },
+      },
+    ],
+    recordedDate: '2026',
+  },
+  {
     id: 'int-rector',
     departmentId: 'leadership-alumni',
     facultyId: 'campus-life',
