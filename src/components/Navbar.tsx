@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { LogOut, MessageSquare, GraduationCap, Home, Compass, Film, User as UserIcon } from 'lucide-react';
+import { LogOut, MessageSquare, GraduationCap, Home, Compass, Film, Info, User as UserIcon } from 'lucide-react';
 import { Lang, User } from '../types';
 import { getT } from '../data/translations';
 
-export type ActiveView = 'home' | 'quiz' | 'reels' | 'faculties' | 'forum';
+export type ActiveView = 'home' | 'quiz' | 'reels' | 'faculties' | 'forum' | 'about';
 
 interface NavbarProps {
   lang: Lang;
@@ -32,6 +32,7 @@ export function Navbar({
     { id: 'reels', label: t.nav.reels, icon: Film },
     { id: 'faculties', label: t.nav.faculties, icon: GraduationCap },
     { id: 'forum', label: t.nav.forum, icon: MessageSquare },
+    { id: 'about', label: t.nav.about, icon: Info },
   ];
 
   const [scrolled, setScrolled] = useState(false);

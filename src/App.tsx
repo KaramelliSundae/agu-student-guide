@@ -10,6 +10,7 @@ import { ReelsFeed } from './components/ReelsFeed';
 import { FacultyExplorer } from './components/FacultyExplorer';
 import { AGU_REELS } from './data/reelsData';
 import { DiscussionSection } from './components/DiscussionSection';
+import { AboutSection } from './components/AboutSection';
 import { AuthModal } from './components/AuthModal';
 import { PageLoader } from './components/PageLoader';
 
@@ -149,6 +150,7 @@ export function App() {
               onRequireAuth={openAuth}
               externalSelection={deptSelection}
             />
+            <AboutSection lang={lang} />
           </>
         )}
 
@@ -176,6 +178,8 @@ export function App() {
         {activeView === 'forum' && (
           <DiscussionSection lang={lang} user={user} onRequireAuth={openAuth} isHub />
         )}
+
+        {activeView === 'about' && <AboutSection lang={lang} />}
       </main>
 
       <footer className="border-t border-slate-200/80 bg-[#0F1E36] text-slate-300">

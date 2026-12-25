@@ -9,6 +9,7 @@ export const translations = {
       reels: 'Reels',
       faculties: 'Bölümler',
       forum: 'Forum',
+      about: 'Hakkında',
     },
     auth: {
       signIn: 'Giriş Yap',
@@ -123,6 +124,7 @@ export const translations = {
       reels: 'Reels',
       faculties: 'Faculties',
       forum: 'Q&A',
+      about: 'About',
     },
     auth: {
       signIn: 'Sign In',
